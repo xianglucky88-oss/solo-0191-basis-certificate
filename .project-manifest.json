@@ -1,0 +1,564 @@
+{
+  "name": "solo-0191-basis-certificate",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "allowance",
+      "path": "basiscert/allowance.py",
+      "responsibility": "Count basis changes across both solve phases and artificial cleanup.",
+      "entries": [
+        "Exhausted",
+        "Allowance"
+      ]
+    },
+    {
+      "id": "basis",
+      "path": "basiscert/basis.py",
+      "responsibility": "Solve for current basic primal and dual values.",
+      "entries": [
+        "Basis",
+        "inspect"
+      ]
+    },
+    {
+      "id": "cleanup",
+      "path": "basiscert/cleanup.py",
+      "responsibility": "Pivot out zero artificial variables or drop redundant constraints.",
+      "entries": [
+        "cleanup"
+      ]
+    },
+    {
+      "id": "columns",
+      "path": "basiscert/columns.py",
+      "responsibility": "Extract basis and entering columns without transposing the input.",
+      "entries": [
+        "column",
+        "select"
+      ]
+    },
+    {
+      "id": "delete_row",
+      "path": "basiscert/delete_row.py",
+      "responsibility": "Remove a certified redundant row from the working problem.",
+      "entries": [
+        "remove",
+        "delete"
+      ]
+    },
+    {
+      "id": "direction",
+      "path": "basiscert/direction.py",
+      "responsibility": "Compute how basic coordinates respond to a unit entering variable.",
+      "entries": [
+        "direction"
+      ]
+    },
+    {
+      "id": "dual_row",
+      "path": "basiscert/dual_row.py",
+      "responsibility": "Identify an original row supporting a redundant canonical equation.",
+      "entries": [
+        "multiplier"
+      ]
+    },
+    {
+      "id": "eliminate",
+      "path": "basiscert/eliminate.py",
+      "responsibility": "Solve a nonsingular square system by exact Gauss-Jordan elimination.",
+      "entries": [
+        "linear"
+      ]
+    },
+    {
+      "id": "entering",
+      "path": "basiscert/entering.py",
+      "responsibility": "Pick the smallest index with strictly improving reduced cost.",
+      "entries": [
+        "entering"
+      ]
+    },
+    {
+      "id": "expand",
+      "path": "basiscert/expand.py",
+      "responsibility": "Expand a vector supported on basic coordinates.",
+      "entries": [
+        "expand"
+      ]
+    },
+    {
+      "id": "farkas",
+      "path": "basiscert/farkas.py",
+      "responsibility": "Verify a strict separating hyperplane for an inconsistent system.",
+      "entries": [
+        "farkas"
+      ]
+    },
+    {
+      "id": "feasible",
+      "path": "basiscert/feasible.py",
+      "responsibility": "Check a primal point against the original rows.",
+      "entries": [
+        "feasible"
+      ]
+    },
+    {
+      "id": "leaving",
+      "path": "basiscert/leaving.py",
+      "responsibility": "Use the exact ratio test, breaking ties by basic column index.",
+      "entries": [
+        "leaving"
+      ]
+    },
+    {
+      "id": "lift_dual",
+      "path": "basiscert/lift_dual.py",
+      "responsibility": "Restore normalized and removed constraint positions in a certificate.",
+      "entries": [
+        "lift"
+      ]
+    },
+    {
+      "id": "model",
+      "path": "basiscert/model.py",
+      "responsibility": "Standard form: maximize c·x subject to Ax=b and x≥0.",
+      "entries": [
+        "Model"
+      ]
+    },
+    {
+      "id": "nonbasic",
+      "path": "basiscert/nonbasic.py",
+      "responsibility": "Iterate allowed columns in Bland order.",
+      "entries": [
+        "nonbasic"
+      ]
+    },
+    {
+      "id": "normalized",
+      "path": "basiscert/normalized.py",
+      "responsibility": "Flip negative right hand sides, recording the dual mapping.",
+      "entries": [
+        "normalize"
+      ]
+    },
+    {
+      "id": "objectives",
+      "path": "basiscert/objectives.py",
+      "responsibility": "Build an alternate objective over an unchanged feasible region.",
+      "entries": [
+        "objective"
+      ]
+    },
+    {
+      "id": "optimality",
+      "path": "basiscert/optimality.py",
+      "responsibility": "Check weak-duality equality and both feasibility conditions.",
+      "entries": [
+        "optimal"
+      ]
+    },
+    {
+      "id": "phase_one",
+      "path": "basiscert/phase_one.py",
+      "responsibility": "Add one artificial variable per row with the feasible identity basis.",
+      "entries": [
+        "artificial"
+      ]
+    },
+    {
+      "id": "price",
+      "path": "basiscert/price.py",
+      "responsibility": "Check the column inequalities of a dual vector.",
+      "entries": [
+        "prices"
+      ]
+    },
+    {
+      "id": "rational",
+      "path": "basiscert/rational.py",
+      "responsibility": "Convert supported input scalars to exact rationals.",
+      "entries": [
+        "rational"
+      ]
+    },
+    {
+      "id": "ray",
+      "path": "basiscert/ray.py",
+      "responsibility": "Construct a nonnegative null-space direction.",
+      "entries": [
+        "ray"
+      ]
+    },
+    {
+      "id": "reduced",
+      "path": "basiscert/reduced.py",
+      "responsibility": "Price an entering column against the current row multipliers.",
+      "entries": [
+        "reduced"
+      ]
+    },
+    {
+      "id": "replace",
+      "path": "basiscert/replace.py",
+      "responsibility": "Exchange one position of a basis.",
+      "entries": [
+        "replace"
+      ]
+    },
+    {
+      "id": "restore",
+      "path": "basiscert/restore.py",
+      "responsibility": "Remove auxiliary columns and restore the caller's objective.",
+      "entries": [
+        "restore"
+      ]
+    },
+    {
+      "id": "result",
+      "path": "basiscert/result.py",
+      "responsibility": "A tagged solver result with the certificate appropriate to its status.",
+      "entries": [
+        "Result"
+      ]
+    },
+    {
+      "id": "simplex",
+      "path": "basiscert/simplex.py",
+      "responsibility": "Optimize from a feasible basis using Bland's pivot rule.",
+      "entries": [
+        "optimize"
+      ]
+    },
+    {
+      "id": "solve",
+      "path": "basiscert/solve.py",
+      "responsibility": "Run the two phases and emit a certificate in the original coordinates.",
+      "entries": [
+        "solve"
+      ]
+    },
+    {
+      "id": "transpose",
+      "path": "basiscert/transpose.py",
+      "responsibility": "Change orientation of a nonsingular square matrix.",
+      "entries": [
+        "transpose"
+      ]
+    },
+    {
+      "id": "unbounded",
+      "path": "basiscert/unbounded.py",
+      "responsibility": "Verify a feasible start and a ray with strictly improving objective.",
+      "entries": [
+        "unbounded"
+      ]
+    },
+    {
+      "id": "vector",
+      "path": "basiscert/vector.py",
+      "responsibility": "Exact linear products.",
+      "entries": [
+        "dot",
+        "matvec"
+      ]
+    },
+    {
+      "id": "verify",
+      "path": "basiscert/verify.py",
+      "responsibility": "Route results to independent certificate predicates.",
+      "entries": [
+        "verify"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "optimal",
+      "name": "有理基与最优原对偶证书",
+      "entry": "basiscert.demo:optimal",
+      "success": "有理基与最优原对偶证书",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m basiscert.demo optimal",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "allowance",
+        "basis",
+        "cleanup",
+        "columns",
+        "delete_row",
+        "direction",
+        "dual_row",
+        "eliminate",
+        "entering",
+        "expand",
+        "farkas",
+        "feasible",
+        "leaving",
+        "lift_dual",
+        "model",
+        "nonbasic",
+        "normalized",
+        "optimality",
+        "phase_one",
+        "price",
+        "rational",
+        "ray",
+        "reduced",
+        "replace",
+        "restore",
+        "result",
+        "simplex",
+        "solve",
+        "transpose",
+        "unbounded",
+        "vector",
+        "verify"
+      ]
+    },
+    {
+      "id": "infeasible",
+      "name": "构造不可行分离向量",
+      "entry": "basiscert.demo:infeasible",
+      "success": "构造不可行分离向量",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m basiscert.demo infeasible",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "allowance",
+        "basis",
+        "cleanup",
+        "columns",
+        "delete_row",
+        "direction",
+        "dual_row",
+        "eliminate",
+        "entering",
+        "expand",
+        "farkas",
+        "feasible",
+        "leaving",
+        "lift_dual",
+        "model",
+        "nonbasic",
+        "normalized",
+        "optimality",
+        "phase_one",
+        "price",
+        "rational",
+        "ray",
+        "reduced",
+        "replace",
+        "restore",
+        "result",
+        "simplex",
+        "solve",
+        "transpose",
+        "unbounded",
+        "vector",
+        "verify"
+      ]
+    },
+    {
+      "id": "unbounded",
+      "name": "返回保可行且增益严格为正的方向",
+      "entry": "basiscert.demo:unbounded",
+      "success": "返回保可行且增益严格为正的方向",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m basiscert.demo unbounded",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "allowance",
+        "basis",
+        "cleanup",
+        "columns",
+        "delete_row",
+        "direction",
+        "dual_row",
+        "eliminate",
+        "entering",
+        "expand",
+        "farkas",
+        "feasible",
+        "leaving",
+        "lift_dual",
+        "model",
+        "nonbasic",
+        "normalized",
+        "optimality",
+        "phase_one",
+        "price",
+        "rational",
+        "ray",
+        "reduced",
+        "replace",
+        "restore",
+        "result",
+        "simplex",
+        "solve",
+        "transpose",
+        "unbounded",
+        "vector",
+        "verify"
+      ]
+    },
+    {
+      "id": "degenerate",
+      "name": "基退化、零步长与输入行翻转",
+      "entry": "basiscert.demo:degenerate",
+      "success": "基退化、零步长与输入行翻转",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m basiscert.demo degenerate",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "allowance",
+        "basis",
+        "cleanup",
+        "columns",
+        "delete_row",
+        "direction",
+        "dual_row",
+        "eliminate",
+        "entering",
+        "expand",
+        "farkas",
+        "feasible",
+        "leaving",
+        "lift_dual",
+        "model",
+        "nonbasic",
+        "normalized",
+        "optimality",
+        "phase_one",
+        "price",
+        "rational",
+        "ray",
+        "reduced",
+        "replace",
+        "restore",
+        "result",
+        "simplex",
+        "solve",
+        "transpose",
+        "unbounded",
+        "vector",
+        "verify"
+      ]
+    },
+    {
+      "id": "costs",
+      "name": "预算受限与相同可行域的目标换版",
+      "entry": "basiscert.demo:costs",
+      "success": "预算受限与相同可行域的目标换版",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m basiscert.demo costs",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "allowance",
+        "basis",
+        "cleanup",
+        "columns",
+        "delete_row",
+        "direction",
+        "dual_row",
+        "eliminate",
+        "entering",
+        "expand",
+        "farkas",
+        "feasible",
+        "leaving",
+        "lift_dual",
+        "model",
+        "nonbasic",
+        "normalized",
+        "objectives",
+        "optimality",
+        "phase_one",
+        "price",
+        "rational",
+        "ray",
+        "reduced",
+        "replace",
+        "restore",
+        "result",
+        "simplex",
+        "solve",
+        "transpose",
+        "unbounded",
+        "vector",
+        "verify"
+      ]
+    },
+    {
+      "id": "geometry",
+      "name": "零变量、零行及独立顶点参考",
+      "entry": "basiscert.demo:geometry",
+      "success": "零变量、零行及独立顶点参考",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m basiscert.demo geometry",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "allowance",
+        "basis",
+        "cleanup",
+        "columns",
+        "delete_row",
+        "direction",
+        "dual_row",
+        "eliminate",
+        "entering",
+        "expand",
+        "farkas",
+        "feasible",
+        "leaving",
+        "lift_dual",
+        "model",
+        "nonbasic",
+        "normalized",
+        "optimality",
+        "phase_one",
+        "price",
+        "rational",
+        "ray",
+        "reduced",
+        "replace",
+        "restore",
+        "result",
+        "simplex",
+        "solve",
+        "transpose",
+        "unbounded",
+        "vector",
+        "verify"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "有理基与最优原对偶证书",
+      "构造不可行分离向量",
+      "返回保可行且增益严格为正的方向",
+      "基退化、零步长与输入行翻转",
+      "预算受限与相同可行域的目标换版",
+      "零变量、零行及独立顶点参考"
+    ]
+  }
+}

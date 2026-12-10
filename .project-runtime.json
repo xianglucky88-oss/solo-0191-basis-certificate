@@ -1,0 +1,36 @@
+{
+  "project_shape": "library",
+  "language": "Python",
+  "runtime": "Python 3.11.2",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q basiscert",
+  "workflow_checks": [
+    {
+      "workflow_id": "optimal",
+      "command": "python3 -m basiscert.demo optimal"
+    },
+    {
+      "workflow_id": "infeasible",
+      "command": "python3 -m basiscert.demo infeasible"
+    },
+    {
+      "workflow_id": "unbounded",
+      "command": "python3 -m basiscert.demo unbounded"
+    },
+    {
+      "workflow_id": "degenerate",
+      "command": "python3 -m basiscert.demo degenerate"
+    },
+    {
+      "workflow_id": "costs",
+      "command": "python3 -m basiscert.demo costs"
+    },
+    {
+      "workflow_id": "geometry",
+      "command": "python3 -m basiscert.demo geometry"
+    }
+  ]
+}
