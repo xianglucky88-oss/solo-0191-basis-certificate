@@ -270,6 +270,34 @@
       "entries": [
         "verify"
       ]
+    },
+    {
+      "id": "basis_snapshot",
+      "path": "basiscert/basis_snapshot.py",
+      "responsibility": "保存约束矩阵身份、基和有效约束行",
+      "entries": [
+        "Snapshot",
+        "snapshot"
+      ]
+    },
+    {
+      "id": "parametric",
+      "path": "basiscert/parametric.py",
+      "responsibility": "计算联合方向上的基稳定范围和目标多项式",
+      "entries": [
+        "Boundary",
+        "Stability",
+        "perturbed",
+        "stability"
+      ]
+    },
+    {
+      "id": "reoptimize",
+      "path": "basiscert/reoptimize.py",
+      "responsibility": "按原始及对偶可行性修复基并映射证书",
+      "entries": [
+        "reoptimize"
+      ]
     }
   ],
   "workflows": [
@@ -289,13 +317,10 @@
         "basis",
         "cleanup",
         "columns",
-        "delete_row",
         "direction",
-        "dual_row",
         "eliminate",
         "entering",
         "expand",
-        "farkas",
         "feasible",
         "leaving",
         "lift_dual",
@@ -306,15 +331,12 @@
         "phase_one",
         "price",
         "rational",
-        "ray",
         "reduced",
         "replace",
         "restore",
-        "result",
         "simplex",
         "solve",
         "transpose",
-        "unbounded",
         "vector",
         "verify"
       ]
@@ -333,34 +355,24 @@
       "module_ids": [
         "allowance",
         "basis",
-        "cleanup",
         "columns",
-        "delete_row",
         "direction",
-        "dual_row",
         "eliminate",
         "entering",
-        "expand",
         "farkas",
-        "feasible",
         "leaving",
         "lift_dual",
         "model",
         "nonbasic",
         "normalized",
-        "optimality",
         "phase_one",
         "price",
         "rational",
-        "ray",
         "reduced",
         "replace",
-        "restore",
-        "result",
         "simplex",
         "solve",
         "transpose",
-        "unbounded",
         "vector",
         "verify"
       ]
@@ -381,28 +393,21 @@
         "basis",
         "cleanup",
         "columns",
-        "delete_row",
         "direction",
-        "dual_row",
         "eliminate",
         "entering",
         "expand",
-        "farkas",
         "feasible",
         "leaving",
-        "lift_dual",
         "model",
         "nonbasic",
         "normalized",
-        "optimality",
         "phase_one",
-        "price",
         "rational",
         "ray",
         "reduced",
         "replace",
         "restore",
-        "result",
         "simplex",
         "solve",
         "transpose",
@@ -433,7 +438,6 @@
         "eliminate",
         "entering",
         "expand",
-        "farkas",
         "feasible",
         "leaving",
         "lift_dual",
@@ -444,15 +448,12 @@
         "phase_one",
         "price",
         "rational",
-        "ray",
         "reduced",
         "replace",
         "restore",
-        "result",
         "simplex",
         "solve",
         "transpose",
-        "unbounded",
         "vector",
         "verify"
       ]
@@ -473,13 +474,10 @@
         "basis",
         "cleanup",
         "columns",
-        "delete_row",
         "direction",
-        "dual_row",
         "eliminate",
         "entering",
         "expand",
-        "farkas",
         "feasible",
         "leaving",
         "lift_dual",
@@ -491,15 +489,12 @@
         "phase_one",
         "price",
         "rational",
-        "ray",
         "reduced",
         "replace",
         "restore",
-        "result",
         "simplex",
         "solve",
         "transpose",
-        "unbounded",
         "vector",
         "verify"
       ]
@@ -521,14 +516,12 @@
         "cleanup",
         "columns",
         "delete_row",
-        "direction",
         "dual_row",
         "eliminate",
         "entering",
         "expand",
         "farkas",
         "feasible",
-        "leaving",
         "lift_dual",
         "model",
         "nonbasic",
@@ -537,17 +530,135 @@
         "phase_one",
         "price",
         "rational",
-        "ray",
         "reduced",
-        "replace",
         "restore",
-        "result",
         "simplex",
         "solve",
         "transpose",
-        "unbounded",
         "vector",
         "verify"
+      ]
+    },
+    {
+      "id": "dual_pivot",
+      "name": "RHS 变化后的精确对偶枢轴",
+      "entry": "basiscert.advanced_demo:dual_pivot",
+      "success": "RHS 变化后的精确对偶枢轴",
+      "failure": "保留对偶可行性才能继承原基的改进保证",
+      "verification": "python3 -m basiscert.demo dual_pivot",
+      "steps": [
+        "复用基",
+        "修复原始可行性",
+        "复核最优"
+      ],
+      "module_ids": [
+        "allowance",
+        "basis_snapshot",
+        "columns",
+        "eliminate",
+        "expand",
+        "feasible",
+        "model",
+        "nonbasic",
+        "optimality",
+        "price",
+        "rational",
+        "reoptimize",
+        "replace",
+        "transpose",
+        "vector",
+        "verify"
+      ]
+    },
+    {
+      "id": "warm_farkas",
+      "name": "沿用热基产生精确 Farkas 证书",
+      "entry": "basiscert.advanced_demo:warm_farkas",
+      "success": "沿用热基产生精确 Farkas 证书",
+      "failure": "证书必须交回原约束系统独立验证",
+      "verification": "python3 -m basiscert.demo warm_farkas",
+      "steps": [
+        "检测负基变量",
+        "找不到修复列",
+        "提取分离证书"
+      ],
+      "module_ids": [
+        "allowance",
+        "basis_snapshot",
+        "columns",
+        "eliminate",
+        "farkas",
+        "model",
+        "nonbasic",
+        "price",
+        "rational",
+        "reoptimize",
+        "transpose",
+        "vector",
+        "verify"
+      ]
+    },
+    {
+      "id": "warm_objective",
+      "name": "目标变化后保留原始可行热基",
+      "entry": "basiscert.advanced_demo:warm_objective",
+      "success": "目标变化后保留原始可行热基",
+      "failure": "旧成本表可使可行解被误判为最优",
+      "verification": "python3 -m basiscert.demo warm_objective",
+      "steps": [
+        "复用基",
+        "重建约化成本",
+        "原始枢轴"
+      ],
+      "module_ids": [
+        "allowance",
+        "basis",
+        "basis_snapshot",
+        "columns",
+        "direction",
+        "eliminate",
+        "entering",
+        "expand",
+        "feasible",
+        "leaving",
+        "model",
+        "nonbasic",
+        "optimality",
+        "price",
+        "rational",
+        "reduced",
+        "reoptimize",
+        "replace",
+        "simplex",
+        "transpose",
+        "vector",
+        "verify"
+      ]
+    },
+    {
+      "id": "rational_stability",
+      "name": "RHS 和目标联合稳定区间",
+      "entry": "basiscert.advanced_demo:rational_stability",
+      "success": "RHS 和目标联合稳定区间",
+      "failure": "分别看 RHS 和目标的最值会丢失联合方向上的乘积项",
+      "verification": "python3 -m basiscert.demo rational_stability",
+      "steps": [
+        "提取基",
+        "相交有理界",
+        "验证二次目标"
+      ],
+      "module_ids": [
+        "allowance",
+        "basis_snapshot",
+        "columns",
+        "eliminate",
+        "expand",
+        "model",
+        "parametric",
+        "rational",
+        "reoptimize",
+        "transpose",
+        "vector"
       ]
     }
   ],
@@ -558,7 +669,11 @@
       "返回保可行且增益严格为正的方向",
       "基退化、零步长与输入行翻转",
       "预算受限与相同可行域的目标换版",
-      "零变量、零行及独立顶点参考"
+      "零变量、零行及独立顶点参考",
+      "RHS 变化后的精确对偶枢轴",
+      "沿用热基产生精确 Farkas 证书",
+      "目标变化后保留原始可行热基",
+      "RHS 和目标联合稳定区间"
     ]
   }
 }

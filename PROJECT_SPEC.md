@@ -39,3 +39,23 @@
 | `basiscert/unbounded.py` | Verify a feasible start and a ray with strictly improving objective. |
 | `basiscert/vector.py` | Exact linear products. |
 | `basiscert/verify.py` | Route results to independent certificate predicates. |
+
+## 精确基热启动与参数证书
+
+基快照锁定模型矩阵，按原始可行性和对偶可行性选择热启动分支。沿 RHS 和目标同时变化的方向给出最大稳定区间及二次价值。
+
+原始价格可用不代表 RHS 可行。区间只认证当前基，允许其他基在端点取得同值。
+
+| 已验证工作流 | 行为 |
+| --- | --- |
+| `python3 -m basiscert.demo dual_pivot` | RHS 变化后的精确对偶枢轴 |
+| `python3 -m basiscert.demo warm_farkas` | 沿用热基产生精确 Farkas 证书 |
+| `python3 -m basiscert.demo warm_objective` | 目标变化后保留原始可行热基 |
+| `python3 -m basiscert.demo rational_stability` | RHS 和目标联合稳定区间 |
+
+| 模块 | 职责 |
+| --- | --- |
+| `basiscert/basis_snapshot.py` | 保存约束矩阵身份、基和有效约束行 |
+| `basiscert/reoptimize.py` | 按原始及对偶可行性修复基并映射证书 |
+| `basiscert/dual_row.py` | 执行对偶枢轴的出基入基选择 |
+| `basiscert/parametric.py` | 计算联合方向上的基稳定范围和目标多项式 |

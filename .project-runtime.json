@@ -31,6 +31,22 @@
     {
       "workflow_id": "geometry",
       "command": "python3 -m basiscert.demo geometry"
+    },
+    {
+      "workflow_id": "dual_pivot",
+      "command": "python3 -m basiscert.demo dual_pivot"
+    },
+    {
+      "workflow_id": "warm_farkas",
+      "command": "python3 -m basiscert.demo warm_farkas"
+    },
+    {
+      "workflow_id": "warm_objective",
+      "command": "python3 -m basiscert.demo warm_objective"
+    },
+    {
+      "workflow_id": "rational_stability",
+      "command": "python3 -m basiscert.demo rational_stability"
     }
   ]
 }

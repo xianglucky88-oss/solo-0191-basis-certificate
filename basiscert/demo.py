@@ -1,3 +1,9 @@
+from .advanced_demo import (
+    dual_pivot,
+    warm_farkas,
+    warm_objective,
+    rational_stability,
+)
 from fractions import Fraction
 from .model import Model
 from .objectives import objective
@@ -46,6 +52,11 @@ def geometry():
 
 
 WORKFLOWS = {
+    'dual_pivot': dual_pivot,
+    'warm_farkas': warm_farkas,
+    'warm_objective': warm_objective,
+    'rational_stability': rational_stability,
+
     'optimal': optimal,
     'infeasible': infeasible,
     'unbounded': unbounded,
